@@ -312,6 +312,11 @@ pub fn with_addr<T>(pointer: *const T, address: usize) -> *mut T;
 #[intrinsic = "spin_loop"]
 pub fn spin_loop();
 
+/// A hint to bring the line at `pointer` into the cache. It changes nothing a program or a contract can see,
+/// and any address is allowed, even a dangling or a null one.
+#[intrinsic = "prefetch"]
+pub fn prefetch<T>(pointer: *const T);
+
 #[intrinsic = "atomic_load"]
 pub unsafe fn atomic_load<T>(source: *const T) -> T;
 

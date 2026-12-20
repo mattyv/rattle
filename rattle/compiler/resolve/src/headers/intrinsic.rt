@@ -89,6 +89,7 @@ fn fits(name: &str, found: &[Is]) -> bool {
         "drop_from" => &[Is::Unit, Is::Pointer, Is::Pointer],
 
         "spin_loop" | "fence" => &[Is::Unit],
+        "prefetch" => &[Is::Unit, Is::Pointer],
         "spawn" => &[Is::Bool, Is::Function, Is::Pointer, Is::U64],
         "wait" if found.len() == 3 => &[Is::Unit, Is::Pointer, Is::U32],
         "wait" => &[Is::Unit, Is::Pointer, Is::U32, Is::U64],

@@ -1340,7 +1340,7 @@ pub from Rattle.core.crate.proofs.Values.Num {𝓁} use
     num-impl-MaybeNan-f64-new-by_hand, num-impl-MaybeNan-f64-sqrt-by_hand,
     num-impl-MaybeNan-f64-to_bits-by_hand, num-impl-f64-abs-by_hand, num-impl-f64-from_bits-by_hand,
     num-impl-f64-sqrt-by_hand, num-impl-f64-to_bits-by_hand
-pub from Rattle.core.crate.proofs.Values.Hint {𝓁} use hint-black_box-by_hand, hint-spin_loop-by_hand
+pub from Rattle.core.crate.proofs.Values.Hint {𝓁} use hint-black_box-by_hand, hint-prefetch-by_hand, hint-spin_loop-by_hand
 pub from Rattle.core.crate.proofs.Values.Option {𝓁} use
     option-Option-impl-Drop-drop, option-impl-Option-T-2-unwrap_or, option-impl-Option-T-3-ok_or,
     option-impl-Option-T-is_none, option-impl-Option-T-is_some, option-impl-Option-T-take

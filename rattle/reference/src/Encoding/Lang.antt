@@ -96,6 +96,7 @@ intrinsics =
       ("swap_seq_cst", atomic (Mir.swap seq_cst)),
       ("fetch_add_seq_cst", atomic (Mir.fetch (Mir.add wrapping) seq_cst)),
       ("spin_loop", of_mir Mir.spin_loop),
+      ("prefetch", of_mir Mir.prefetch),
       ("spawn", of_mir Mir.spawn),
       ("wait", of_mir Mir.wait),
       ("wake", of_mir Mir.wake),

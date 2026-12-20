@@ -1,7 +1,7 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
 
-//! Advice for the processor or an optimizer. Only `black_box` and `spin_loop` do anything yet.
+//! Advice for the processor or an optimizer. Only `black_box`, `spin_loop` and `prefetch` do anything yet.
 
 use crate::intrinsics;
 
@@ -16,6 +16,14 @@ pub const fn black_box<T>(value: T) -> T
 #[inline]
 pub fn spin_loop() {
     intrinsics::spin_loop()
+}
+
+/// Hints that the memory at `reference` will be read soon. One `prefetcht0` on x86, and nothing else: the program means
+/// exactly what it means without the call.
+#[inline]
+pub fn prefetch<T>(reference: &T) {
+    let pointer: *const T = unsafe { intrinsics::retype(reference) };
+    intrinsics::prefetch(pointer)
 }
 
 #[inline]

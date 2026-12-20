@@ -7,18 +7,23 @@ mod Hint {𝓁} ⦃this_target : ThisTarget⦄ where
 use Rattle.core.contracts {𝓁} as contracts
 use Rattle.core.crate.goals {𝓁} as goals
 use Rattle.core.crate.src
-from Rattle.core.specs.Lemmas.Steps.ByHand {𝓁} use plain_result
+from Rattle.core.specs.Lemmas.Steps.ByHand {𝓁} use naming_pointer, plain_result
 from Rattle.core.specs.Lemmas.Written use with_clause
 from RattleAssertions.Assertion {𝓁} use Resources
 from RattleContracts.Steps use implementing
 from RattleContracts.Steps {𝓁, 𝓁} use leaving
-from RattleLanguage.Syntax use Ty
+from RattleLanguage.Syntax use Intrinsic, Ty
+from RattleLanguage.Value use Value
+from RattleOwnership.Values use unit_type
+from RattleSep.Places.Typing use unit_typed
+from RattleSep.Statements.Pointers {𝓁} use giving
+from RattleSep.Statements.Scalars use as_raw
 from RattleOwnership.Model use left_of
 from RattleOwnership.Name {𝓁} use concrete_of
 from RattleOwnership.Setting {𝓁} use
     Setting, the_base, the_declarations, the_lifetimes, the_machine, the_notes
 from RattleSep.Statements.Conversions {𝓁} use hiding_value, pausing
-from RattleSep.Statements.Copies {𝓁} use past_copies
+from RattleSep.Statements.Copies {𝓁} use converting, past_copies
 from RattleSep.Statements.Known use nothing_known
 from RattleSep.Statements.Steps {𝓁} use returning
 from RattleSpecs.Contract {𝓁} use the_logic
@@ -53,3 +58,15 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
           returning refl
           leaving [ "value" ] refl (
               choosing _ (left_of a.0.models) (with_clause λ _. refl))
+
+  pub hint-prefetch-by_hand : goals.hint-prefetch
+  hint-prefetch-by_hand G B g _ _ _ =
+      implementing src.hint-prefetch [ concrete_of g.T.name ]
+        (goal_contract contracts.hint-prefetch-contract none B g) nothing_known refl refl
+        λ (a, _) τ t _ _. do
+          naming_pointer 0 refl as_raw
+          converting refl as_raw refl
+          giving Intrinsic.prefetch _ unit_type Value.unit refl refl unit_typed
+          past_copies refl
+          returning refl
+          leaving [] refl (plain_result G Ty.unit _ _ λ _. tt)

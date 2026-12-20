@@ -701,6 +701,7 @@ fn operation_named<'t>(
         "overflowing_sub" => Some(Intrinsic::Wide(WideOp::OverflowingSub, pair?)),
         "overflowing_mul" => Some(Intrinsic::Wide(WideOp::OverflowingMul, pair?)),
         "widening_mul" => Some(Intrinsic::Wide(WideOp::WideningMul, pair?)),
+        "prefetch" => Some(Intrinsic::Prefetch),
         _ => if_typed(atomic_named(name, ty?)),
     }
 }

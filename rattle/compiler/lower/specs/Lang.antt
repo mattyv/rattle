@@ -113,6 +113,7 @@ operations = [
   ("overflowing_sub", it.wide Mir.overflowing_sub),
   ("overflowing_mul", it.wide Mir.overflowing_mul),
   ("widening_mul", it.wide Mir.widening_mul),
+  ("prefetch", it.of_mir Mir.prefetch),
 ]
 
 abbrev pub atomics : Mir.Ordering → List (String × Intrinsic)
